@@ -1,5 +1,6 @@
 package app.mobilecad.ui
 
+import app.mobilecad.i18n.Language
 import app.mobilecad.i18n.tr
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -62,6 +63,24 @@ fun MainMenuDropdown(app: AppState, expanded: Boolean, onDismiss: () -> Unit) {
     var path by remember { mutableStateOf<List<MenuNode.Sub>>(emptyList()) }
     DropdownMenu(expanded, { path = emptyList(); onDismiss() }) {
         val items: List<MenuNode> = path.lastOrNull()?.items ?: MainMenu.bar
+        if (path.isEmpty()) {
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = if (Language.current == "ar") "Switch to English" else "التبديل إلى العربية",
+                        color = OS.Primary,
+                        fontSize = 14.sp
+                    )
+                },
+                onClick = {
+                    val target = if (Language.current == "ar") "en" else "ar"
+                    path = emptyList()
+                    onDismiss()
+                    app.setLanguage(target)
+                }
+            )
+            HorizontalDivider(Modifier.padding(vertical = 2.dp), color = OS.Metal4)
+        }
         if (path.isNotEmpty()) DropdownMenuItem({ Text("‹  ${tr(path.last().title)}", color = OS.Primary) }, { path = path.dropLast(1) })
         items.forEach { n ->
             when (n) {
