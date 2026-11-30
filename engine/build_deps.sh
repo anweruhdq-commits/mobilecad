@@ -40,7 +40,7 @@ fmt)
   $CMK --build . -j$J && $CMK --install . || exit 1 ;;
 yaml)
   unpack yaml.tar.gz yaml
-  $CMK $COMMON $TC $SRC/yaml -DBUILD_SHARED_LIBS=ON -DYAML_CPP_BUILD_TESTS=OFF -DYAML_CPP_BUILD_TOOLS=OFF
+  $CMK $COMMON $TC $SRC/yaml -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_SHARED_LIBS=ON -DYAML_CPP_BUILD_TESTS=OFF -DYAML_CPP_BUILD_TOOLS=OFF
   $CMK --build . -j$J && $CMK --install . || exit 1 ;;
 eigen)
   unpack eigen.tar.gz eigen
