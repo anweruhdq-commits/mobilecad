@@ -11,7 +11,7 @@ TC="-DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_AB
 
 B=$D/build-hdf5-$ABI; rm -rf $B; mkdir -p $B; cd $B
 export HDF5_PREGEN_ABI=$ABI
-$CMK -C $ENGINE/cmake/hdf5-android-cache.cmake $SRC/hdf5/hdf5-1.10.11 $TC -DCMAKE_CROSSCOMPILING_EMULATOR=$ENGINE/tools/hdf5_pregen_run.sh \
+$CMK -C $ENGINE/cmake/hdf5-android-cache.cmake $SRC/hdf5/hdf5-1.10.11 $TC -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_CROSSCOMPILING_EMULATOR=$ENGINE/tools/hdf5_pregen_run.sh \
   -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=OFF -DONLY_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DHDF5_BUILD_TOOLS=OFF -DHDF5_BUILD_EXAMPLES=OFF \
   -DHDF5_BUILD_CPP_LIB=OFF -DHDF5_BUILD_FORTRAN=OFF -DHDF5_BUILD_JAVA=OFF -DHDF5_BUILD_HL_LIB=ON -DHDF5_ENABLE_Z_LIB_SUPPORT=OFF \
   -DHDF5_ENABLE_SZIP_SUPPORT=OFF -DHDF5_ENABLE_THREADSAFE=OFF -DHDF5_INSTALL_CMAKE_DIR=share/cmake/hdf5 > configure.log 2>&1 || { tail -30 configure.log; exit 1; }
@@ -19,7 +19,7 @@ $CMK --build . -j$J > build.log 2>&1 || { grep -E "error|FAILED" build.log | hea
 $CMK --install . > install.log 2>&1
 
 B=$D/build-med-$ABI; rm -rf $B; mkdir -p $B; cd $B
-$CMK $SRC/med/med-fichier-4.1.0+repack $TC -DHDF5_ROOT_DIR=$P -DCMAKE_Fortran_COMPILER= -DMEDFILE_BUILD_TESTS=OFF -DMEDFILE_INSTALL_DOC=OFF \
+$CMK $SRC/med/med-fichier-4.1.0+repack $TC -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DHDF5_ROOT_DIR=$P -DCMAKE_Fortran_COMPILER= -DMEDFILE_BUILD_TESTS=OFF -DMEDFILE_INSTALL_DOC=OFF \
   -DMEDFILE_BUILD_PYTHON=OFF -DMEDFILE_BUILD_SHARED_LIBS=ON -DMEDFILE_BUILD_STATIC_LIBS=OFF > configure.log 2>&1 || { tail -30 configure.log; exit 1; }
 $CMK --build . -j$J > build.log 2>&1 || { grep -E "error|FAILED" build.log | head -30; exit 1; }
 $CMK --install . > install.log 2>&1
