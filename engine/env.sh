@@ -6,6 +6,7 @@
 ENGINE=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 D=${FCDEPS:-$HOME/Android/fcdeps}; SRC=$D/src
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/sdk}
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
 NDK=${ANDROID_NDK:-$ANDROID_HOME/ndk/29.0.14206865}
 TB=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 # mem_jobs <GB per job>: how many compile jobs of that size the available memory holds (at least 1); build servers

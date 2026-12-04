@@ -7,7 +7,7 @@ ABI=${1:-x86_64}
 . "$(dirname "$(readlink -f "$0")")/env.sh"
 P=$D/$ABI; unpack gmsh/gmsh.tgz gmsh/gmsh-4.13.1-source; S=$SRC/gmsh/gmsh-4.13.1-source
 B=$D/build-gmsh-$ABI; mkdir -p $B; cd $B; rm -f CMakeCache.txt
-$CMK $S -G Ninja -DCMAKE_MAKE_PROGRAM=$NINJA -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=$ABI \
+$CMK $S -G Ninja -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_MAKE_PROGRAM=$NINJA -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=$ABI \
   -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_shared -DCMAKE_BUILD_TYPE=Release -DCMAKE_FIND_ROOT_PATH=$P \
   -DCMAKE_CXX_FLAGS="-D_LIBCPP_TYPEINFO_COMPARISON_IMPLEMENTATION=2 -Wno-everything" -DCMAKE_C_FLAGS="-Wno-everything" \
   -DCMAKE_EXE_LINKER_FLAGS="-L$P/lib" \
